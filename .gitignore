@@ -1,0 +1,70 @@
+# Never commit video binaries or temporary FFmpeg artifacts
+*.mp4
+*.part
+*.bak
+_staging/
+_corrupt/
+_parked/
+_temp_norm_segments/
+
+# Never commit OAuth credentials, tokens, or NVR secrets
+client_secrets.json
+youtube_token.json
+.env
+*.secret
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Verbose transient runtime logs (keep curated verification/ artifacts instead)
+logs/
+
+# --- Additional media formats (supplementary) ---
+*.mov
+*.mkv
+*.avi
+
+# --- Additional secret patterns (supplementary) ---
+*.env
+client_secret*.json
+oauth*.json
+*credentials*.json
+*.token
+token.json
+pickled_tokens/
+
+# --- Additional Python caches (supplementary) ---
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- GPU / render scratch (supplementary) ---
+cache/
+render_tmp/
+*.log
+
+# --- OS / editor (supplementary) ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+
+# --- Local working/audit artifacts not required to reproduce the HTML report ---
+audit/
+verification/
+report/figures/
+report/references/
+report/gatekeeper_report.txt
+report/html_for_audit.txt
+scripts/01_extract_summaries_v5.py
+scripts/04_sanity_check_non_industrial.py
+scripts/05_check_build.py
+scripts/verify_gatekeeper.py
+scripts/gatekeeper_report.md
+data/SHA256SUMS_RAW.txt
+data/video_archive_manifest.csv
+/31-Day*.pdf

@@ -18,8 +18,8 @@ This repository houses the primary acoustic dataset, synchronization audit trail
 ## 2. Repository Structure
 
 ```text
+├── index.html                             # Self-contained deliverable (all six figures base64-embedded; GitHub Pages root)
 ├── report/
-│   ├── commencement_bay_v6.0_report.html  # Self-contained deliverable (all six figures base64-embedded)
 │   └── assets/                            # report_template.html + 6 figure PNGs + manifest.json
 ├── data/
 │   ├── raw/                               # Time-calibrated 12-hr permanent-PST 1-Hz acoustic CSVs (CRYSOUND CRY2832-2 Lite exports)
@@ -80,13 +80,13 @@ Each processed 12-hour file (`data/raw/YYYYMMDD_<WINDOW>_<AM|PM>_CRY2832.csv`) c
 
 ## 6. Reproducing the HTML Report
 
-The published `report/commencement_bay_v6.0_report.html` is fully self-contained (all six figures embedded as base64 data URIs). It reproduces byte-for-byte from the committed template and assets (verified SHA-256 `b5ba303fdce2768413427ca24feb2e8781ce0bf33954b3710215877aded57b9e`). Python 3.9+ with `numpy`, `pandas`, `matplotlib`, `scipy`, and `scikit-learn` (see `requirements.txt`):
+The published `index.html` at the repository root is fully self-contained (all six figures embedded as base64 data URIs) and is served directly by GitHub Pages from the branch root. It reproduces byte-for-byte from the committed template and assets (verified SHA-256 `b5ba303fdce2768413427ca24feb2e8781ce0bf33954b3710215877aded57b9e`). Python 3.9+ with `numpy`, `pandas`, `matplotlib`, `scipy`, and `scikit-learn` (see `requirements.txt`):
 
 ```powershell
 pip install -r requirements.txt
 
 # Rebuild the self-contained HTML from report/assets/ (byte-reproducible)
-python .\scripts\build_report.py build --template report\assets\report_template.html --assets-dir report\assets --out report\commencement_bay_v6.0_report.html
+python .\scripts\build_report.py build --template report\assets\report_template.html --assets-dir report\assets --out index.html
 ```
 
 Do not pass `--csv` to `build`: that path regenerates Figure 2 inside `build_report.py` without the standalone styling pass in script 02, which renders Figure 2 with default matplotlib styling instead of the published figure.
